@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CIA I – Hybrid Storyboard: AgriSense (Haryana Farmer Case Study)</title>
+<style>
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    background: #e5e7eb;
+    color: #1e293b;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .page {
+    width: 297mm;
+    height: 210mm;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    padding: 11mm 14mm 9mm 14mm;
+  }
+  .page:last-child {
+    page-break-after: auto;
+  }
+
+  :root {
+    --green-dark: #14532d;
+    --green-main: #15803d;
+    --green-mid: #22c55e;
+    --green-light: #dcfce7;
+    --green-pale: #f0fdf4;
+    --amber-dark: #92400e;
+    --amber-main: #d97706;
+    --amber-light: #fef3c7;
+    --red-dark: #991b1b;
+    --red-main: #dc2626;
+    --red-light: #fee2e2;
+    --blue-dark: #1e3a8a;
+    --blue-main: #2563eb;
+    --blue-light: #dbeafe;
+    --slate-800: #1e293b;
+    --slate-600: #475569;
+    --slate-400: #94a3b8;
+    --slate-200: #e2e8f0;
+    --slate-100: #f1f5f9;
+  }
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--green-main);
+    padding-bottom: 6px;
+    margin-bottom: 9px;
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .badge-panel {
+    background: var(--green-dark);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+  }
+  .page-title {
+    font-size: 18.5px;
+    font-weight: 800;
+    color: var(--green-dark);
+  }
+  .header-right {
+    font-size: 10.5px;
+    color: var(--slate-600);
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .page-footer {
+    margin-top: auto;
+    padding-top: 6px;
+    border-top: 1px solid var(--slate-200);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9.5px;
+    color: var(--slate-600);
+  }
+
+  .umbrella-bar {
+    background: linear-gradient(90deg, #1e3a8a 0%, #1d4ed8 100%);
+    color: #fff;
+    border-radius: 6px;
+    padding: 5px 12px;
+    margin-bottom: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+  }
+  .umbrella-bar strong { font-size: 10.5px; }
+  .umbrella-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .u-pill {
+    background: rgba(255,255,255,0.18);
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-size: 9px;
+    font-weight: 600;
+  }
+
+  .stepper {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 9px;
+  }
+  .step-item {
+    flex: 1;
+    text-align: center;
+    padding: 5px 6px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    background: var(--slate-100);
+    color: var(--slate-600);
+    border: 1px solid var(--slate-200);
+  }
+  .step-item.active {
+    background: var(--green-main);
+    color: #fff;
+    border-color: var(--green-dark);
+  }
+  .step-item.done {
+    background: var(--green-light);
+    color: var(--green-dark);
+    border-color: var(--green-mid);
+  }
+  .step-arrow { font-size: 12px; color: var(--slate-400); font-weight: 700; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 11px; }
+  .grid-2-1 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; flex: 1; }
+  .grid-1-1-2 { display: grid; grid-template-columns: 1fr 1.25fr; gap: 12px; flex: 1; }
+
+  .card {
+    border: 1px solid var(--slate-200);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-green { background: var(--green-pale); border-color: #bbf7d0; }
+  .card-blue { background: #eff6ff; border-color: #bfdbfe; }
+  .card-amber { background: #fffbeb; border-color: #fde68a; }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--green-dark);
+    margin-bottom: 6px;
+  }
+  .card-title.blue { color: var(--blue-dark); }
+  .card-title.amber { color: var(--amber-dark); }
+
+  ul.clean { list-style: none; padding-left: 0; }
+  ul.clean li {
+    font-size: 10.8px;
+    line-height: 1.4;
+    margin-bottom: 5px;
+    padding-left: 13px;
+    position: relative;
+    color: var(--slate-800);
+  }
+  ul.clean li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: var(--green-main);
+    font-weight: 700;
+  }
+
+  .story-banner {
+    background: #fefce8;
+    border: 1px solid #fde047;
+    border-left: 5px solid #ca8a04;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 10.2px;
+    line-height: 1.38;
+    color: #422006;
+    margin-bottom: 8px;
+  }
+
+  .myth-box {
+    background: var(--red-light);
+    border: 1.5px solid #fca5a5;
+    border-left: 5px solid var(--red-main);
+    border-radius: 7px;
+    padding: 8px 10px;
+    margin-top: auto;
+  }
+  .myth-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 3px; }
+  .myth-tag {
+    background: var(--red-main);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+  .myth-type { font-size: 9.5px; font-weight: 700; color: var(--red-dark); }
+  .myth-quote { font-size: 10.2px; font-style: italic; font-weight: 700; color: #7f1d1d; margin-bottom: 3px; }
+  .myth-reality { font-size: 9.8px; line-height: 1.35; color: #1e293b; }
+
+  .principle-box {
+    background: var(--amber-light);
+    border: 1px solid #fcd34d;
+    border-left: 4px solid var(--amber-main);
+    border-radius: 6px;
+    padding: 6px 9px;
+    margin-top: 6px;
+    font-size: 10px;
+    line-height: 1.35;
+  }
+  .principle-box strong { color: var(--amber-dark); }
+
+  .illu-frame {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid #bbf7d0;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    background: #fff;
+  }
+  .illu-frame img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+  }
+  .illu-caption {
+    background: #14532d;
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 600;
+    padding: 5px 9px;
+  }
+
+  .cover-bg { background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 55%, #fefce8 100%); }
+  .cover-kicker {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green-dark);
+    border: 1px solid var(--green-mid);
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 7px;
+    text-transform: uppercase;
+  }
+  .cover-h1 { font-size: 25px; font-weight: 900; color: var(--green-dark); line-height: 1.15; margin-bottom: 5px; }
+  .cover-sub { font-size: 13px; font-weight: 700; color: var(--amber-dark); margin-bottom: 9px; }
+
+  .roadmap-strip { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-top: 6px; }
+  .rm-node {
+    background: #fff;
+    border: 1px solid var(--slate-200);
+    border-top: 3px solid var(--green-main);
+    border-radius: 6px;
+    padding: 5px 4px;
+    text-align: center;
+  }
+  .rm-num { font-size: 9px; font-weight: 800; color: var(--green-main); }
+  .rm-label { font-size: 9.2px; font-weight: 700; color: var(--slate-800); margin-top: 2px; }
+
+  table.comp-table { width: 100%; border-collapse: collapse; font-size: 10.2px; }
+  table.comp-table th { background: var(--green-dark); color: #fff; padding: 6px 8px; text-align: left; }
+  table.comp-table td { padding: 6px 8px; border-bottom: 1px solid var(--slate-200); vertical-align: top; line-height: 1.35; }
+  table.comp-table tr.chosen-row { background: var(--green-pale); font-weight: 600; }
+  .tag-ok { background: var(--green-light); color: var(--green-dark); padding: 1px 6px; border-radius: 4px; font-weight: 700; font-size: 9px; }
+  .tag-no { background: var(--red-light); color: var(--red-dark); padding: 1px 6px; border-radius: 4px; font-weight: 700; font-size: 9px; }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1: REAL-LIFE HARYANA STORY & VISION ==================== -->
+<div class="page cover-bg">
+  <div class="page-header">
+    <div class="header-left">
+      <span class="badge-panel">Panel 1 / 8 • Real-Life Story</span>
+      <span class="page-title">CIA I – Software Process Storyboard (Hybrid Edition)</span>
+    </div>
+    <div class="header-right">Individual Assignment (15 Marks) • Haryana Case Study</div>
+  </div>
+
+  <div class="grid-2" style="align-items:center; gap:16px;">
+    <div>
+      <span class="cover-kicker">Real-Life Haryana Agriculture Case Study</span>
+      <div class="cover-h1">AgriSense: Smart Crop &amp; Mandi Advisory App</div>
+      <div class="cover-sub">Following Rajbir Singh (Wheat &amp; Mustard Farmer, Karnal, Haryana)</div>
+
+      <div class="story-banner">
+        <strong>Real-World Trigger:</strong> In November (Rabi sowing) and March (harvest), <strong>Rajbir Singh</strong> in Karnal faces unseasonal hailstorms and confusing rate differences between <em>Karnal</em> and <em>Gharaunda</em> APMC Mandis—often losing ₹150–₹200/quintal due to middlemen and delayed weather warnings.
+      </div>
+
+      <p style="font-size:11px; line-height:1.45; color:var(--slate-600); margin-bottom:10px;">
+        <strong>The Product Goal:</strong> Build <strong>AgriSense</strong>—an offline-first, Haryanvi/Hindi voice-assisted mobile app that turns raw weather &amp; government Mandi data into actionable decisions from sowing to sale.
+      </p>
+
+      <div class="grid-3" style="gap:8px;">
+        <div class="card card-green" style="padding:7px 9px;">
+          <div style="font-size:10.5px; font-weight:800; color:var(--green-dark);">Region &amp; Crops</div>
+          <div style="font-size:9.5px; color:var(--slate-600); margin-top:2px;">Karnal, Haryana • Wheat, Paddy &amp; Mustard</div>
+        </div>
+        <div class="card card-amber" style="padding:7px 9px;">
+          <div style="font-size:10.5px; font-weight:800; color:var(--amber-dark);">Field Reality</div>
+          <div style="font-size:9.5px; color:var(--slate-600); margin-top:2px;">Weak 2G in fields &amp; Hindi/Haryanvi UI</div>
+        </div>
+        <div class="card card-blue" style="padding:7px 9px;">
+          <div style="font-size:10.5px; font-weight:800; color:var(--blue-dark);">Process Model</div>
+          <div style="font-size:9.5px; color:var(--slate-600); margin-top:2px;">Incremental Model + 8 Umbrella Activities</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Real-life Illustration 1 -->
+    <div class="illu-frame">
+      <img src="images/haryana_field_problem.jpg" style="height:265px;" alt="Haryana farmer in wheat field">
+      <div class="illu-caption">Scene 1 (The Problem): Rajbir in his Karnal wheat field facing sudden rain clouds without localized offline alerts.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:8px;">
+    <div style="font-size:9.5px; font-weight:800; color:var(--slate-600); text-transform:uppercase;">Storyboard Journey (Panels 1–8)</div>
+    <div class="roadmap-strip">
+      <div class="rm-node"><div class="rm-num">01</div><div class="rm-label">Haryana Story</div></div>
+      <div class="rm-node"><div class="rm-num">02</div><div class="rm-label">Nature &amp; Legacy</div></div>
+      <div class="rm-node"><div class="rm-num">03</div><div class="rm-label">Process Model</div></div>
+      <div class="rm-node"><div class="rm-num">04</div><div class="rm-label">Comm. &amp; Plan</div></div>
+      <div class="rm-node"><div class="rm-num">05</div><div class="rm-label">Modeling</div></div>
+      <div class="rm-node"><div class="rm-num">06</div><div class="rm-label">Construction</div></div>
+      <div class="rm-node"><div class="rm-num">07</div><div class="rm-label">Deployment</div></div>
+      <div class="rm-node"><div class="rm-num">08</div><div class="rm-label">Umbrella &amp; Wrap</div></div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>AgriSense – Haryana Real-Life Case Study</span>
+    <span>Page 1 of 8</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2: NATURE, DOMAINS & LEGACY ==================== -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <span class="badge-panel">Panel 2 / 8 • Software Context</span>
+      <span class="page-title">Nature of Software, Application Domains &amp; Legacy Systems</span>
+    </div>
+    <div class="header-right">AgriSense • Haryana Context</div>
+  </div>
+
+  <div class="grid-3" style="margin-bottom:10px;">
+    <div class="card card-green">
+      <div class="card-title">1. Nature of Software</div>
+      <ul class="clean">
+        <li><strong>Intangible &amp; Logical:</strong> Unlike a tractor or sprayer, AgriSense is pure decision logic—value comes from accurate advisories.</li>
+        <li><strong>Deteriorates Without Updates:</strong> Code doesn't rust, but Haryana Rabi/Kharif MSP rates, HAU Hisar crop bulletins, and Mandi APIs change every season.</li>
+        <li><strong>Custom-Tailored:</strong> Built for low-RAM Android phones, offline caching, and quintal-based pricing.</li>
+      </ul>
+    </div>
+
+    <div class="card card-blue">
+      <div class="card-title blue">2. Software Application Domains</div>
+      <ul class="clean">
+        <li><strong>Mobile / Web App:</strong> Lightweight Android app (&lt;15 MB) with Hindi/Haryanvi voice playback.</li>
+        <li><strong>Data-Intensive / Analytics:</strong> Compares 7-day price trends across Karnal, Panipat &amp; Kurukshetra Mandis.</li>
+        <li><strong>Embedded / IoT-Ready:</strong> Modular API ready to connect tubewell/soil-moisture sensors in future releases.</li>
+      </ul>
+    </div>
+
+    <div class="card card-amber">
+      <div class="card-title amber">3. Legacy Software Integration</div>
+      <ul class="clean">
+        <li><strong>Haryana Legacy Systems:</strong> Govt. <em>e-NAM / Agmarknet</em> APMC portals, IMD Chandigarh XML weather feeds, and local PACS cooperative Excel sheets.</li>
+        <li><strong>Adapt, Don't Rewrite:</strong> We build a <strong>Legacy Adapter Layer</strong> to clean &amp; compress legacy feeds for 2G sync.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="flex:1; justify-content:center; align-items:center; background:#f8fafc;">
+    <div style="font-size:11.5px; font-weight:800; color:var(--slate-800); margin-bottom:4px; align-self:flex-start;">Architecture: Bridging Haryana Legacy Portals to Rajbir's Smartphone</div>
+    <svg viewBox="0 0 820 195" width="100%" height="182">
+      <rect x="10" y="12" width="225" height="170" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2" stroke-dasharray="5,3"/>
+      <text x="122" y="32" text-anchor="middle" fill="#92400e" font-size="11" font-weight="bold">HARYANA LEGACY SOURCES</text>
+      <rect x="24" y="43" width="197" height="35" rx="6" fill="#fff" stroke="#f59e0b"/>
+      <text x="122" y="58" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="bold">Agmarknet / Haryana APMC</text>
+      <text x="122" y="71" text-anchor="middle" fill="#64748b" font-size="8.2">Karnal &amp; Gharaunda CSV/SOAP</text>
+
+      <rect x="24" y="88" width="197" height="35" rx="6" fill="#fff" stroke="#f59e0b"/>
+      <text x="122" y="103" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="bold">IMD Chandigarh &amp; HAU Hisar</text>
+      <text x="122" y="116" text-anchor="middle" fill="#64748b" font-size="8.2">District Weather &amp; Crop XML</text>
+
+      <rect x="24" y="133" width="197" height="35" rx="6" fill="#fff" stroke="#f59e0b"/>
+      <text x="122" y="148" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="bold">Village PACS / FPO Ledgers</text>
+      <text x="122" y="161" text-anchor="middle" fill="#64748b" font-size="8.2">Legacy Excel / Paper Records</text>
+
+      <path d="M235,60 L292,98" stroke="#d97706" stroke-width="2"/>
+      <path d="M235,105 L292,98" stroke="#d97706" stroke-width="2"/>
+      <path d="M235,150 L292,98" stroke="#d97706" stroke-width="2"/>
+
+      <rect x="292" y="50" width="195" height="95" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="389" y="72" text-anchor="middle" fill="#1e3a8a" font-size="11" font-weight="bold">Legacy Adapter &amp; Sync API</text>
+      <text x="389" y="92" text-anchor="middle" fill="#334155" font-size="9.2">• Normalizes ₹/quintal rates</text>
+      <text x="389" y="107" text-anchor="middle" fill="#334155" font-size="9.2">• Compresses JSON for 2G</text>
+      <text x="389" y="122" text-anchor="middle" fill="#334155" font-size="9.2">• Caches fallback bulletins</text>
+
+      <path d="M487,98 L545,98" stroke="#15803d" stroke-width="2.5"/>
+      <polygon points="545,93 555,98 545,103" fill="#15803d"/>
+
+      <rect x="555" y="22" width="250" height="150" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+      <text x="680" y="44" text-anchor="middle" fill="#14532d" font-size="11" font-weight="bold">RAJBIR'S AGRISENSE APP</text>
+      <rect x="572" y="56" width="216" height="30" rx="6" fill="#fff" stroke="#22c55e"/>
+      <text x="680" y="75" text-anchor="middle" fill="#14532d" font-size="9.5" font-weight="bold">Offline SQLite Cache (Field Ready)</text>
+      <rect x="572" y="94" width="216" height="30" rx="6" fill="#fff" stroke="#22c55e"/>
+      <text x="680" y="113" text-anchor="middle" fill="#14532d" font-size="9.5" font-weight="bold">Hindi / Haryanvi Voice &amp; Icons</text>
+      <rect x="572" y="132" width="216" height="28" rx="6" fill="#dcfce7"/>
+      <text x="680" y="150" text-anchor="middle" fill="#166534" font-size="9" font-weight="bold">Right Mandi + Right Spray Timing</text>
+    </svg>
+  </div>
+
+  <div class="page-footer">
+    <span>AgriSense – Haryana Real-Life Case Study</span>
+    <span>Page 2 of 8</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 3: PRESCRIPTIVE PROCESS MODEL ==================== -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <span class="badge-panel">Panel 3 / 8 • Prescriptive Process Model</span>
+      <span class="page-title">Chosen Model: Incremental Process Model &amp; Justification</span>
+    </div>
+    <div class="header-right">AgriSense • Process Strategy</div>
+  </div>
+
+  <div class="card" style="padding:9px 12px; margin-bottom:10px; background:#f8fafc;">
+    <div style="font-size:11.5px; font-weight:800; color:var(--green-dark); margin-bottom:4px;">Delivering AgriSense to Haryana Farmers in 3 Seasonal Increments</div>
+    <svg viewBox="0 0 820 150" width="100%" height="140">
+      <line x1="20" y1="138" x2="800" y2="138" stroke="#64748b" stroke-width="1.5"/>
+      <polygon points="800,134 810,138 800,142" fill="#64748b"/>
+      <text x="765" y="149" fill="#475569" font-size="9" font-weight="bold">Rabi/Kharif Timeline</text>
+
+      <text x="15" y="24" fill="#14532d" font-size="10" font-weight="bold">Increment 1</text>
+      <text x="15" y="36" fill="#475569" font-size="8.5">(Nov Sowing)</text>
+      <rect x="105" y="13" width="60" height="25" rx="4" fill="#dcfce7" stroke="#15803d"/><text x="135" y="29" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#14532d">Comm.</text>
+      <rect x="170" y="13" width="60" height="25" rx="4" fill="#dcfce7" stroke="#15803d"/><text x="200" y="29" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#14532d">Plan</text>
+      <rect x="235" y="13" width="60" height="25" rx="4" fill="#dcfce7" stroke="#15803d"/><text x="265" y="29" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#14532d">Model</text>
+      <rect x="300" y="13" width="65" height="25" rx="4" fill="#dcfce7" stroke="#15803d"/><text x="332" y="29" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#14532d">Construct</text>
+      <rect x="370" y="13" width="65" height="25" rx="4" fill="#15803d"/><text x="402" y="29" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#fff">Deploy #1</text>
+      <text x="445" y="29" fill="#14532d" font-size="9" font-weight="bold">→ Offline Wheat Advisory &amp; Rain Alerts</text>
+
+      <text x="15" y="67" fill="#1e3a8a" font-size="10" font-weight="bold">Increment 2</text>
+      <text x="15" y="79" fill="#475569" font-size="8.5">(Mar Harvest)</text>
+      <rect x="215" y="56" width="55" height="25" rx="4" fill="#dbeafe" stroke="#2563eb"/><text x="242" y="72" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#1e3a8a">Comm.</text>
+      <rect x="275" y="56" width="55" height="25" rx="4" fill="#dbeafe" stroke="#2563eb"/><text x="302" y="72" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#1e3a8a">Plan</text>
+      <rect x="335" y="56" width="55" height="25" rx="4" fill="#dbeafe" stroke="#2563eb"/><text x="362" y="72" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#1e3a8a">Model</text>
+      <rect x="395" y="56" width="60" height="25" rx="4" fill="#dbeafe" stroke="#2563eb"/><text x="425" y="72" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#1e3a8a">Construct</text>
+      <rect x="460" y="56" width="65" height="25" rx="4" fill="#2563eb"/><text x="492" y="72" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#fff">Deploy #2</text>
+      <text x="535" y="72" fill="#1e3a8a" font-size="9" font-weight="bold">→ Karnal/Gharaunda Live Mandi Prices</text>
+
+      <text x="15" y="110" fill="#92400e" font-size="10" font-weight="bold">Increment 3</text>
+      <text x="15" y="122" fill="#475569" font-size="8.5">(Kharif Expand)</text>
+      <rect x="345" y="99" width="55" height="25" rx="4" fill="#fef3c7" stroke="#d97706"/><text x="372" y="115" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#92400e">Comm.</text>
+      <rect x="405" y="99" width="55" height="25" rx="4" fill="#fef3c7" stroke="#d97706"/><text x="432" y="115" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#92400e">Plan</text>
+      <rect x="465" y="99" width="55" height="25" rx="4" fill="#fef3c7" stroke="#d97706"/><text x="492" y="115" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#92400e">Model</text>
+      <rect x="525" y="99" width="60" height="25" rx="4" fill="#fef3c7" stroke="#d97706"/><text x="555" y="115" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#92400e">Construct</text>
+      <rect x="590" y="99" width="65" height="25" rx="4" fill="#d97706"/><text x="622" y="115" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#fff">Deploy #3</text>
+      <text x="665" y="115" fill="#92400e" font-size="9" font-weight="bold">→ Yellow Rust Photo &amp; Voice UI</text>
+    </svg>
+  </div>
+
+  <div class="grid-2-1">
+    <div class="card">
+      <div class="card-title">Model Comparison Matrix</div>
+      <table class="comp-table">
+        <thead>
+          <tr><th>Process Model</th><th>Fit</th><th>Why / Why Not for Haryana Farmers</th></tr>
+        </thead>
+        <tbody>
+          <tr class="chosen-row">
+            <td><strong>Incremental Model</strong></td>
+            <td><span class="tag-ok">BEST FIT</span></td>
+            <td>Ships offline crop/weather help before Rabi sowing; uses Rajbir's feedback for Mandi &amp; Voice releases.</td>
+          </tr>
+          <tr>
+            <td>Waterfall Model</td>
+            <td><span class="tag-no">Too Rigid</span></td>
+            <td>Waiting 6 months for all features misses the sowing window and hides 2G/language issues until too late.</td>
+          </tr>
+          <tr>
+            <td>Prototyping Model</td>
+            <td><span class="tag-no">Incomplete</span></td>
+            <td>Good for testing UI icons, but lacks structured production releases for e-NAM/APMC integration.</td>
+          </tr>
+          <tr>
+            <td>Spiral Model</td>
+            <td><span class="tag-no">Heavyweight</span></td>
+            <td>Suited for huge aerospace/defense budgets; overkill here (we manage risk via Umbrella Activities).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card card-green">
+      <div class="card-title">Why Incremental Wins in Haryana</div>
+      <ul class="clean">
+        <li><strong>Crop Calendar Match:</strong> Increment 1 reaches farmers before Nov wheat sowing; Increment 2 arrives before March harvest.</li>
+        <li><strong>Real Field Feedback:</strong> Testing Increment 1 in Karnal reveals farmers prefer voice audio over small Hindi text.</li>
+        <li><strong>Isolated Legacy Risk:</strong> Complex APMC portal integration is handled cleanly in Increment 2.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>AgriSense – Haryana Real-Life Case Study</span>
+    <span>Page 3 of 8</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 4: COMMUNICATION & PLANNING ==================== -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <span class="badge-panel">Panel 4 / 8 • Framework Stages 1 &amp; 2</span>
+      <span class="page-title">Communication &amp; Planning</span>
+    </div>
+    <div class="header-right">AgriSense • Generic Process Framework</div>
+  </div>
+
+  <div class="umbrella-bar">
+    <strong>☂️ UMBRELLA ACTIVITIES ACTIVE:</strong>
+    <div class="umbrella-pills">
+      <span class="u-pill">Project Tracking</span>
+      <span class="u-pill">Risk Management</span>
+      <span class="u-pill">SQA</span>
+      <span class="u-pill">Technical Reviews</span>
+      <span class="u-pill">Measurement</span>
+      <span class="u-pill">SCM</span>
+      <span class="u-pill">Reusability</span>
+      <span class="u-pill">Work Products</span>
+    </div>
+  </div>
+
+  <div class="stepper">
+    <div class="step-item active">1. Communication</div><span class="step-arrow">→</span>
+    <div class="step-item active">2. Planning</div><span class="step-arrow">→</span>
+    <div class="step-item">3. Modeling</div><span class="step-arrow">→</span>
+    <div class="step-item">4. Construction</div><span class="step-arrow">→</span>
+    <div class="step-item">5. Deployment</div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Stage 1: Communication (Listening in Karnal)</div>
+      <div class="story-banner">
+        <strong>In the Field:</strong> The team visits Rajbir's village near Karnal and learns he checks prices in <em>₹/quintal</em>, loses signal near his tubewell, and prefers voice notes over typing.
+      </div>
+      <ul class="clean">
+        <li><strong>Requirements:</strong> Wheat/Mustard irrigation &amp; fertilizer schedule, daily Karnal/Gharaunda Mandi rates, offline 2G cache.</li>
+        <li><strong>Deliverable:</strong> Agreed Feature Scope &amp; Farmer Personas.</li>
+      </ul>
+      <div class="principle-box">
+        <strong>Principles:</strong> <em>#1 The Reason It All Exists</em> (real farmer income) &amp; <em>#2 KISS</em> (no complex menus).
+      </div>
+      <div class="myth-box" style="margin-top:8px;">
+        <div class="myth-header">
+          <span class="myth-tag">Myth Alert!</span>
+          <span class="myth-type">Customer Myth (Communication)</span>
+        </div>
+        <div class="myth-quote">"A general objective ('make an app for Haryana farmers') is enough to start coding; details can wait."</div>
+        <div class="myth-reality"><strong>Reality &amp; Fix:</strong> Skipping field interviews misses offline 2G needs and local quintal/acre units, causing costly rework.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Stage 2: Planning (Crop-Calendar Roadmap)</div>
+      <div class="story-banner">
+        <strong>Schedule Pressure:</strong> Wheat sowing in Haryana starts in mid-November—missing that date means waiting an entire year for real field validation.
+      </div>
+      <ul class="clean">
+        <li><strong>Incremental Plan:</strong> Inc 1 (4 weeks, Sowing MVP) → Inc 2 (4 weeks, Mandi Sync) → Inc 3 (4 weeks, Voice/Pest).</li>
+        <li><strong>Risk Register:</strong> 2G timeouts, APMC portal format changes, inaccurate Hindi/Haryanvi terms.</li>
+        <li><strong>Deliverable:</strong> Milestone Schedule &amp; Risk Mitigation Plan.</li>
+      </ul>
+      <div class="principle-box">
+        <strong>Principles:</strong> <em>#3 Maintain the Vision</em> &amp; <em>#7 Think!</em> (plan offline-first before coding).
+      </div>
+      <div class="myth-box" style="margin-top:8px;">
+        <div class="myth-header">
+          <span class="myth-tag">Myth Alert!</span>
+          <span class="myth-type">Management Myth (Planning)</span>
+        </div>
+        <div class="myth-quote">"If we fall behind before November sowing, we can just add more programmers to catch up."</div>
+        <div class="myth-reality"><strong>Reality &amp; Fix (Brooks's Law):</strong> Adding developers mid-sprint increases onboarding overhead. Keep Increment 1 tightly scoped instead.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>AgriSense – Haryana Real-Life Case Study</span>
+    <span>Page 4 of 8</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 5: MODELING (WITH VILLAGE TESTING ILLUSTRATION) ==================== -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <span class="badge-panel">Panel 5 / 8 • Framework Stage 3</span>
+      <span class="page-title">Modeling (Analysis, Architecture &amp; Field Wireframes)</span>
+    </div>
+    <div class="header-right">AgriSense • Generic Process Framework</div>
+  </div>
+
+  <div class="umbrella-bar">
+    <strong>☂️ UMBRELLA ACTIVITIES ACTIVE:</strong>
+    <div class="umbrella-pills">
+      <span class="u-pill">Technical Reviews (Design Walkthrough)</span>
+      <span class="u-pill">Reusability Management</span>
+      <span class="u-pill">SQA</span>
+      <span class="u-pill">Work Products (DFDs &amp; Wireframes)</span>
+    </div>
+  </div>
+
+  <div class="stepper">
+    <div class="step-item done">1. Communication</div><span class="step-arrow">→</span>
+    <div class="step-item done">2. Planning</div><span class="step-arrow">→</span>
+    <div class="step-item active">3. Modeling</div><span class="step-arrow">→</span>
+    <div class="step-item">4. Construction</div><span class="step-arrow">→</span>
+    <div class="step-item">5. Deployment</div>
+  </div>
+
+  <div class="grid-1-1-2">
+    <!-- Left: Real-life Village Testing Illustration + Mini Architecture -->
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <div class="illu-frame">
+        <img src="images/haryana_farmer_testing.jpg" style="height:175px;" alt="Haryana farmer and officer testing icon UI">
+        <div class="illu-caption">Scene 2 (Design Validation): Rajbir &amp; an agri-officer testing simple icon-driven wireframes on a charpai in Karnal.</div>
+      </div>
+
+      <div class="card" style="padding:7px 10px; background:#f8fafc; flex:1; justify-content:center;">
+        <svg viewBox="0 0 340 78" width="100%" height="72">
+          <rect x="4" y="10" width="95" height="58" rx="6" fill="#dcfce7" stroke="#15803d"/>
+          <text x="51" y="28" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#14532d">Icon &amp; Voice UI</text>
+          <text x="51" y="42" text-anchor="middle" font-size="7.5" fill="#334155">SQLite Offline DB</text>
+          <text x="51" y="55" text-anchor="middle" font-size="7.5" fill="#166534">(2G/Offline Ready)</text>
+          <path d="M99,39 L123,39" stroke="#2563eb" stroke-width="1.8"/>
+          <polygon points="123,35 130,39 123,43" fill="#2563eb"/>
+          <rect x="130" y="10" width="95" height="58" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+          <text x="177" y="28" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#1e3a8a">Core Services</text>
+          <text x="177" y="42" text-anchor="middle" font-size="7.5" fill="#334155">Crop Rules +</text>
+          <text x="177" y="55" text-anchor="middle" font-size="7.5" fill="#334155">Mandi Normalizer</text>
+          <path d="M225,39 L247,39" stroke="#d97706" stroke-width="1.8"/>
+          <polygon points="247,35 254,39 247,43" fill="#d97706"/>
+          <rect x="254" y="10" width="82" height="58" rx="6" fill="#fffbeb" stroke="#d97706"/>
+          <text x="295" y="28" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#92400e">External APIs</text>
+          <text x="295" y="42" text-anchor="middle" font-size="7.5" fill="#334155">APMC + IMD</text>
+          <text x="295" y="55" text-anchor="middle" font-size="7.5" fill="#92400e">(IoT-Ready)</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Right: Modeling Details + Principles + Myth -->
+    <div class="card">
+      <div class="card-title">Modeling Activities</div>
+      <ul class="clean">
+        <li><strong>Analysis Modeling:</strong> Data Flow Diagrams (DFD) for offline-to-cloud delta sync and farmer/agronomist Use Cases.</li>
+        <li><strong>Architectural Design:</strong> Decouple the Icon/Voice UI and SQLite cache from the Legacy APMC Adapter so either can evolve independently.</li>
+        <li><strong>Wireframe Walkthrough:</strong> Testing paper/clickable mockups with Rajbir caught confusing text menus early—replaced with wheat, raindrop &amp; rupee icons.</li>
+      </ul>
+      <div class="principle-box">
+        <strong>Principles Applied:</strong> <em>#4 What You Produce, Others Will Consume</em>, <em>#5 Be Open to the Future</em> (soil IoT), &amp; <em>#6 Plan Ahead for Reuse</em>.
+      </div>
+      <div class="myth-box" style="margin-top:8px;">
+        <div class="myth-header">
+          <span class="myth-tag">Myth Alert!</span>
+          <span class="myth-type">Management / Practitioner Myth</span>
+        </div>
+        <div class="myth-quote">"We already have a book full of generic standards and procedures; that's all our team needs to design."</div>
+        <div class="myth-reality"><strong>Reality &amp; Fix:</strong> Generic templates ignore rural Haryana 2G limits and low-literacy UX. Models must be validated with real farmers.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>AgriSense – Haryana Real-Life Case Study</span>
+    <span>Page 5 of 8</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 6: CONSTRUCTION ==================== -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <span class="badge-panel">Panel 6 / 8 • Framework Stage 4</span>
+      <span class="page-title">Construction (Coding &amp; 4-Level Testing)</span>
+    </div>
+    <div class="header-right">AgriSense • Generic Process Framework</div>
+  </div>
+
+  <div class="umbrella-bar">
+    <strong>☂️ UMBRELLA ACTIVITIES ACTIVE:</strong>
+    <div class="umbrella-pills">
+      <span class="u-pill">SCM (Git Branching)</span>
+      <span class="u-pill">SQA &amp; Defect Tracking</span>
+      <span class="u-pill">Measurement (Test Coverage)</span>
+      <span class="u-pill">Technical Reviews (Code Review)</span>
+    </div>
+  </div>
+
+  <div class="stepper">
+    <div class="step-item done">1. Communication</div><span class="step-arrow">→</span>
+    <div class="step-item done">2. Planning</div><span class="step-arrow">→</span>
+    <div class="step-item done">3. Modeling</div><span class="step-arrow">→</span>
+    <div class="step-item active">4. Construction</div><span class="step-arrow">→</span>
+    <div class="step-item">5. Deployment</div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Modular Coding &amp; Testing Pipeline</div>
+      <ul class="clean">
+        <li><strong>Clean Implementation:</strong> Build Wheat/Mustard Rule Engine, SQLite Offline Sync, and Legacy APMC Adapter with peer code reviews.</li>
+      </ul>
+      <svg viewBox="0 0 380 145" width="100%" height="140" style="margin:4px 0;">
+        <rect x="10" y="10" width="165" height="52" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="92" y="28" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e3a8a">1. Unit Testing</text>
+        <text x="92" y="42" text-anchor="middle" font-size="8.2" fill="#334155">Verify urea dosage/acre &amp;</text>
+        <text x="92" y="53" text-anchor="middle" font-size="8.2" fill="#334155">₹/quintal price math</text>
+
+        <path d="M175,36 L205,36" stroke="#475569" stroke-width="1.8"/>
+        <polygon points="205,32 213,36 205,40" fill="#475569"/>
+
+        <rect x="213" y="10" width="157" height="52" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+        <text x="291" y="28" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#92400e">2. Integration Testing</text>
+        <text x="291" y="42" text-anchor="middle" font-size="8.2" fill="#334155">Test Karnal APMC Adapter</text>
+        <text x="291" y="53" text-anchor="middle" font-size="8.2" fill="#334155">&amp; IMD weather fallback</text>
+
+        <path d="M291,62 L291,82" stroke="#475569" stroke-width="1.8"/>
+        <polygon points="287,82 291,90 295,82" fill="#475569"/>
+
+        <rect x="213" y="90" width="157" height="50" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+        <text x="291" y="108" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#14532d">3. 2G / Offline Stress Test</text>
+        <text x="291" y="122" text-anchor="middle" font-size="8.2" fill="#334155">Simulate tubewell dead-zone</text>
+        <text x="291" y="133" text-anchor="middle" font-size="8.2" fill="#334155">&amp; partial sync recovery</text>
+
+        <path d="M213,115 L183,115" stroke="#475569" stroke-width="1.8"/>
+        <polygon points="183,111 175,115 183,119" fill="#475569"/>
+
+        <rect x="10" y="90" width="165" height="50" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+        <text x="92" y="108" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#14532d">4. Farmer Usability Test</text>
+        <text x="92" y="122" text-anchor="middle" font-size="8.2" fill="#334155">Verify Hindi voice clarity on</text>
+        <text x="92" y="133" text-anchor="middle" font-size="8.2" fill="#334155">budget Android phones</text>
+      </svg>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Construction Safeguards</div>
+      <ul class="clean">
+        <li><strong>Zero-Data-Loss Sync:</strong> If 2G drops while fetching Karnal Mandi rates, Rajbir still sees the last verified price with a timestamp.</li>
+        <li><strong>Regression Suite:</strong> Automated checks ensure Increment 2 (Mandi) never breaks Increment 1 (Crop Advisory).</li>
+      </ul>
+      <div class="principle-box">
+        <strong>Principles Applied:</strong> <em>#2 KISS</em> (simple, maintainable code) &amp; <em>#4 Consumable Work Products</em> (clear API docs).
+      </div>
+      <div class="myth-box" style="margin-top:8px;">
+        <div class="myth-header">
+          <span class="myth-tag">Myth Alert!</span>
+          <span class="myth-type">Practitioner Myth (Construction)</span>
+        </div>
+        <div class="myth-quote">"Once we write the program and get it to work, our job is done."</div>
+        <div class="myth-reality"><strong>Reality &amp; Fix:</strong> 60–80% of effort happens <em>after</em> first release—updating Rabi/Kharif MSPs, pest alerts, and changing government APIs.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>AgriSense – Haryana Real-Life Case Study</span>
+    <span>Page 6 of 8</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 7: DEPLOYMENT (WITH MANDI SUCCESS ILLUSTRATION) ==================== -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <span class="badge-panel">Panel 7 / 8 • Framework Stage 5</span>
+      <span class="page-title">Deployment (Delivery, Support &amp; Real-World Impact)</span>
+    </div>
+    <div class="header-right">AgriSense • Generic Process Framework</div>
+  </div>
+
+  <div class="umbrella-bar">
+    <strong>☂️ UMBRELLA ACTIVITIES ACTIVE:</strong>
+    <div class="umbrella-pills">
+      <span class="u-pill">Project Tracking</span>
+      <span class="u-pill">Measurement (Adoption &amp; Crash Rate)</span>
+      <span class="u-pill">Work Product (Audio Guides)</span>
+      <span class="u-pill">SCM (Release Tagging)</span>
+    </div>
+  </div>
+
+  <div class="stepper">
+    <div class="step-item done">1. Communication</div><span class="step-arrow">→</span>
+    <div class="step-item done">2. Planning</div><span class="step-arrow">→</span>
+    <div class="step-item done">3. Modeling</div><span class="step-arrow">→</span>
+    <div class="step-item done">4. Construction</div><span class="step-arrow">→</span>
+    <div class="step-item active">5. Deployment</div>
+  </div>
+
+  <div class="grid-1-1-2">
+    <!-- Left: Mandi Success Illustration + Rollout Steps -->
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <div class="illu-frame">
+        <img src="images/haryana_mandi_success.jpg" style="height:175px;" alt="Haryana farmer smiling at grain mandi">
+        <div class="illu-caption">Scene 3 (Working Software): Rajbir at Karnal Grain Mandi checking live rates on AgriSense before selling his wheat.</div>
+      </div>
+
+      <div class="card card-green" style="padding:7px 10px; flex:1;">
+        <div style="font-size:10.5px; font-weight:800; color:var(--green-dark); margin-bottom:3px;">Staged Haryana Rollout</div>
+        <div style="font-size:9.8px; line-height:1.35; color:var(--slate-800);">
+          <strong>1. Pilot:</strong> 50 farmers in Karnal FPO → <strong>2. Scale:</strong> Play Store + WhatsApp APK across Haryana → <strong>3. Feedback Loop:</strong> Helpline &amp; usage metrics feed Increment 3 (Yellow Rust photo scan).
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Deliverables + Principle + Myth -->
+    <div class="card">
+      <div class="card-title">Deployment Value &amp; Continuous Feedback</div>
+      <div class="story-banner">
+        <strong>Real Impact:</strong> By comparing Gharaunda vs. Karnal Mandi rates on AgriSense, Rajbir sells his 40-quintal wheat harvest at ₹180/quintal higher—an extra <strong>₹7,200</strong> in one season.
+      </div>
+      <ul class="clean">
+        <li><strong>Local Support:</strong> Toll-free Hindi helpline &amp; village PACS champions help first-time users onboard smoothly.</li>
+      </ul>
+      <div class="principle-box">
+        <strong>Principle Applied:</strong> <em>#1 The Reason It All Exists</em> — software succeeds only when it creates measurable real-world value for farmers.
+      </div>
+      <div class="myth-box" style="margin-top:8px;">
+        <div class="myth-header">
+          <span class="myth-tag">Myth Alert!</span>
+          <span class="myth-type">Customer / Management Myth (Deployment)</span>
+        </div>
+        <div class="myth-quote">"Until we have the 'running program' deployed in farmers' hands, there is no way to assess its quality."</div>
+        <div class="myth-reality"><strong>Reality &amp; Fix:</strong> Waiting until deployment is fatal—farmers will uninstall a buggy app immediately. <strong>Technical Reviews</strong> and <strong>SQA</strong> verified quality before launch.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>AgriSense – Haryana Real-Life Case Study</span>
+    <span>Page 7 of 8</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 8: UMBRELLA ACTIVITIES & SUMMARY ==================== -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <span class="badge-panel">Panel 8 / 8 • Umbrella Activities &amp; Summary</span>
+      <span class="page-title">Umbrella Activities &amp; General Principles in Action</span>
+    </div>
+    <div class="header-right">AgriSense • Complete Process View</div>
+  </div>
+
+  <div style="background:linear-gradient(90deg, #1e3a8a, #2563eb); color:#fff; border-radius:8px; padding:8px 14px; margin-bottom:10px;">
+    <div style="font-size:12px; font-weight:800; margin-bottom:2px;">☂️ The 8 Umbrella Activities (Applied Continuously Across All 5 Framework Stages)</div>
+    <div style="font-size:10px; opacity:0.92;">While Framework Activities build AgriSense step-by-step, Umbrella Activities manage quality, risk, change, and progress from Day 1 to Deployment.</div>
+  </div>
+
+  <div class="grid-2" style="gap:10px; flex:1;">
+    <div class="card card-blue" style="padding:9px 11px;">
+      <ul class="clean" style="margin-bottom:0;">
+        <li><strong>1. Software Project Tracking &amp; Control:</strong> Weekly burn-down checks so Increment 1 ships before Haryana's Nov wheat sowing.</li>
+        <li><strong>2. Risk Management:</strong> Proactive fallbacks for 2G dropouts, APMC portal downtime, and Haryanvi/Hindi translation errors.</li>
+        <li><strong>3. Software Quality Assurance (SQA):</strong> Audits to ensure offline sync accuracy and zero crashes on budget Android phones.</li>
+        <li><strong>4. Technical Reviews:</strong> Peer walkthroughs of wireframes, Legacy Adapter code, and test cases to catch defects early.</li>
+      </ul>
+    </div>
+
+    <div class="card card-blue" style="padding:9px 11px;">
+      <ul class="clean" style="margin-bottom:0;">
+        <li><strong>5. Measurement:</strong> Track APK size (&lt;15 MB), sync success rate, and daily active farmers in Karnal pilot.</li>
+        <li><strong>6. Software Configuration Management (SCM):</strong> Git version control managing Increment 1, 2, and 3 releases cleanly.</li>
+        <li><strong>7. Reusability Management:</strong> Reusable Weather &amp; APMC Mandi adapters shared across Wheat, Mustard, and Paddy modules.</li>
+        <li><strong>8. Work Product Preparation &amp; Production:</strong> Clear SRS, DFDs, test logs, and Hindi audio user guides.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card card-amber" style="margin-top:10px; padding:8px 12px;">
+    <div class="card-title amber" style="margin-bottom:4px; font-size:11.5px;">General Principles of Software Engineering (David Hooker) — Applied to AgriSense</div>
+    <div style="display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; font-size:9px; line-height:1.3;">
+      <div style="background:#fff; padding:5px; border-radius:4px; border:1px solid #fcd34d;"><strong>1. Reason It Exists:</strong> Value to farmers</div>
+      <div style="background:#fff; padding:5px; border-radius:4px; border:1px solid #fcd34d;"><strong>2. KISS:</strong> Simple icon &amp; voice UI</div>
+      <div style="background:#fff; padding:5px; border-radius:4px; border:1px solid #fcd34d;"><strong>3. Keep Vision:</strong> Clear increment scope</div>
+      <div style="background:#fff; padding:5px; border-radius:4px; border:1px solid #fcd34d;"><strong>4. Consumable:</strong> Clean APIs &amp; docs</div>
+      <div style="background:#fff; padding:5px; border-radius:4px; border:1px solid #fcd34d;"><strong>5. Open Future:</strong> Ready for Soil IoT</div>
+      <div style="background:#fff; padding:5px; border-radius:4px; border:1px solid #fcd34d;"><strong>6. Plan Reuse:</strong> Shared adapters</div>
+      <div style="background:#fff; padding:5px; border-radius:4px; border:1px solid #fcd34d;"><strong>7. Think!:</strong> Offline-first design</div>
+    </div>
+  </div>
+
+  <div class="card card-green" style="margin-top:8px; padding:7px 12px; flex-direction:row; justify-content:space-between; align-items:center;">
+    <div style="font-size:10.5px; color:var(--green-dark);"><strong>Conclusion:</strong> By combining the <strong>Incremental Model</strong>, <strong>5 Framework Activities</strong>, and <strong>8 Umbrella Activities</strong>—and avoiding common <strong>Software Myths</strong>—AgriSense moves reliably from an idea to working software for Haryana farmers.</div>
+  </div>
+
+  <div class="page-footer">
+    <span>AgriSense – Haryana Real-Life Case Study</span>
+    <span>Page 8 of 8</span>
+  </div>
+</div>
+
+</body>
+</html>
